@@ -16,8 +16,8 @@ from app.db.session import Base, engine
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
-    title="Task API",
-    description="Cloudus Infotech — FastAPI training template",
+    title="Service Desk API",
+    description="Service desk tickets and the reference task API",
     version="1.0.0",
 )
 

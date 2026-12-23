@@ -7,6 +7,24 @@ freshers produce three different architectures and none of them is reviewable.
 This is a working reference, not a skeleton. Read it, run it, then build your
 own resource by copying the pattern.
 
+## Service Desk tickets
+
+The first ticket milestone adds an in-memory resource alongside the reference
+Task API. Start the server using the setup below and open `/docs` to try it.
+Tickets are cleared when the application process restarts.
+
+| Method | Path | Purpose |
+|---|---|---|
+| POST | `/api/tickets` | Create a ticket |
+| GET | `/api/tickets` | List tickets, optionally filtered by `priority` and `status` |
+| GET | `/api/tickets/{ticket_id}` | Read a ticket |
+| PATCH | `/api/tickets/{ticket_id}` | Update a ticket |
+| DELETE | `/api/tickets/{ticket_id}` | Delete a ticket |
+
+For example, create a ticket with `{"subject":"Laptop issue","priority":"high"}`.
+The next persistence milestone can replace the in-memory store with database
+operations while keeping these routes and response shapes.
+
 ## Setup
 
 ```bash
@@ -21,7 +39,7 @@ Open http://127.0.0.1:8000/docs — FastAPI generates that documentation from
 your code. You do not write it.
 
 ```bash
-pytest                           # 9 tests, all should pass
+python -m pytest                 # run the test suite
 ```
 
 ## The structure, and why
