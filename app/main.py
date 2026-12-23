@@ -8,7 +8,7 @@ Then open http://127.0.0.1:8000/docs for the automatic API documentation.
 
 from fastapi import FastAPI
 
-from app.api.routes import auth, tasks
+from app.api.routes import auth, tasks, tickets
 from app.db.session import Base, engine
 
 # For the training project this is fine. On a real project, use Alembic
@@ -23,6 +23,7 @@ app = FastAPI(
 
 app.include_router(auth.router)
 app.include_router(tasks.router)
+app.include_router(tickets.router)
 
 
 @app.get("/health", tags=["health"])
